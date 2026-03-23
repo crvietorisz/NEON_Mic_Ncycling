@@ -19,9 +19,9 @@ level_cols <- c("nlcdClass","ecosystem_type", "sampleTiming","forests","forests_
 combos <- read.csv("GLMs/microbe_Ncyc_combos_ALL.csv")
 
 # split the combos into 3 chunks 
-combos1 <- combos[1:50,]
-combos2 <- combos[51:100,]
-combos3 <- combos[101:nrow(combos),]
+combos1 <- combos[1:40,]
+combos2 <- combos[41:80,]
+combos3 <- combos[81:nrow(combos),]
 
 #############################################################################################################################
 
