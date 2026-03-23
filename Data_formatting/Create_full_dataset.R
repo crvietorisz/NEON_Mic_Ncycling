@@ -1,4 +1,5 @@
-# Compile NEON soil, vegetation, and microbial datasets into one full dataframe
+# This is the code to compile NEON soil, vegetation, and microbial datasets into one full dataframe
+#############################################################################################################################
 
 library(tidyverse)
 library(DescTools)
