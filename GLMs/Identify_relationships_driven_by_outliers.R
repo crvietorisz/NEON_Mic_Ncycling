@@ -2,6 +2,8 @@
 # Examining individual relationships between a microbial group and N cycling under environmental conditions
 #############################################################################################################################
 
+setwd("NEON_Mic_Ncycling/")
+
 fulldat <- read.csv("Dataframes/NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
 
 ###########################
