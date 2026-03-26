@@ -8,10 +8,8 @@ library(scatterpie)
 library(maps)
 library(mapdata)
 
-setwd("NEON_Mic_Ncycling/")
-
 # read in data
-fulldat <- read.csv("Dataframes/NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
+fulldat <- read.csv("NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
 # select only rows that have microbial and N cycling data
 fulldat_mic <- subset(fulldat, (! is.na(fulldat$ectomycorrhizal) | ! is.na(fulldat$copiotroph)) & ! is.na(fulldat$netNitugPerGramPerDay))
 
@@ -37,7 +35,7 @@ coord_uniq <- coord %>% # get only one coordinate per site
 
 map_df_nlcd <- merge(nlcd_by_site, coord_uniq, by = "siteID")
 # edit locations of SJER and LENO sites so pie charts are not overlapping
-map_df_nlcd_edit <- read.csv("NLCD_figures/map_df_nlcd_edited.csv", row.names=1)
+map_df_nlcd_edit <- read.csv("map_df_nlcd_edited.csv", row.names=1)
 
 # get world map outline
 map_layer <- map_data("world")

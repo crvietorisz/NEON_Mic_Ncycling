@@ -9,13 +9,13 @@ library(purrr)
 setwd("NEON_Mic_Ncycling/")
 
 # read in data
-fulldat <- read.csv("Dataframes/NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
+fulldat <- read.csv("NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
 
 # specify categorical columns to subset the data by
 level_cols <- c("nlcdClass","ecosystem_type", "sampleTiming","forests","forests_shrubs","deciduous","inorgN_levels","CN_levels","pH_levels","moisture_levels","soiltemp_levels","ECMbasal_levels","MAT_levels","MAP_levels", "diurnalRange_levels")
 
 # read in a dataframe containing the desired combinations of N cycling rates ~ microbial groups
-combos <- read.csv("GLMs/microbe_Ncyc_combos_ALL.csv")
+combos <- read.csv("Figures/Figures_2a_3a/microbe_Ncyc_combos_ALL.csv")
 
 # split the combos into 3 chunks 
 combos1 <- combos[1:40,]
@@ -260,7 +260,7 @@ summarize_model_results <- function(results,
 }
 
 # run the function on the list of model outputs
-setwd("GLMs/GLM_loop_outputs/")
+setwd("Figures/Figures_2a_3a/GLM_loop_outputs/")
 for (i in seq_along(Ncyc_microbe_models3)) {
   name_i <- names(Ncyc_microbe_models3)[i]
   summarize_model_results(Ncyc_microbe_models3[[i]], prefix = name_i)

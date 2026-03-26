@@ -1,4 +1,4 @@
-# PART 2 - AMMONIFICATION ONLY
+# PART 2 - NITRIFICATION ONLY
 # This is the code to run a random forest model to determine which ASVs within each microbial group are responsible for the positive association with the N cycling rate
 #############################################################################################################################
 
@@ -11,14 +11,14 @@ library(Hmisc)
 setwd("NEON_Mic_Ncycling/")
 
 #read in metadata table
-metadata_new<-read.csv("Random_forest/Intermediate_files/NEON.Saccharomycetes.ASVs.metadata.csv", row.names = 1,header=TRUE,check.names = FALSE) # change this to your microbial group of interest
+metadata_new<-read.csv("Figures/Supplementary_figures/Figs_S2_S3/Intermediate_files/NEON.Thermoleophilia.ASVs.metadata.csv", row.names = 1,header=TRUE,check.names = FALSE) # change this to your microbial group of interest
 
 #remove specific columns
-drops <- c("sampleID","siteID","plotID", "netNitugPerGramPerDay")
+drops <- c("sampleID","siteID","plotID", "NetAmmonificationPerGramPerDay")
 metadata.filtered<-metadata_new[ , !(names(metadata_new) %in% drops)]
 
 #write metadata.filtered to use for Random Forest analysis
-write.csv(metadata.filtered,"Random_forest/Intermediate_files/NEON.Saccharomycetes.ASVs.metadata.filtered.csv")
+write.csv(metadata.filtered,"Figures/Supplementary_figures/Figs_S2_S3/Intermediate_files/NEON.Thermoleophilia.ASVs.metadata.filtered.csv")
 
 ########################################################################################################
 # structure matrix --------------------------------------------------------
@@ -40,21 +40,21 @@ res2 <- rcorr(as.matrix(mydata.num.clean), type = "pearson")
 #create new data frame
 pearson<-as.matrix(res2$r)
 p.values<-as.matrix(res2$P)
-pearson.data<-as.data.frame(pearson); pearson.sub<-subset(pearson.data,,c("NetAmmonificationPerGramPerDay"))
-p.values.data<-as.data.frame(p.values); p.values.sub<-subset(p.values.data,,c("NetAmmonificationPerGramPerDay"))
+pearson.data<-as.data.frame(pearson); pearson.sub<-subset(pearson.data,,c("netNitugPerGramPerDay"))
+p.values.data<-as.data.frame(p.values); p.values.sub<-subset(p.values.data,,c("netNitugPerGramPerDay"))
 
 #create merged data frame
 merged.data<-merge(pearson.sub, p.values.sub, by = "row.names", all.x = TRUE)
 
 #rename columns
 names(merged.data)[names(merged.data) == 'Row.names'] <- 'ASV'
-names(merged.data)[names(merged.data) == 'NetAmmonificationPerGramPerDay.x'] <- 'NetAmm.Pearson.r'
-names(merged.data)[names(merged.data) == 'NetAmmonificationPerGramPerDay.y'] <- 'NetAmm.p.value'
+names(merged.data)[names(merged.data) == 'netNitugPerGramPerDay.x'] <- 'NetNit.Pearson.r'
+names(merged.data)[names(merged.data) == 'netNitugPerGramPerDay.y'] <- 'NetNit.p.value'
 
 #make ASVs rownames
 rownames(merged.data)<-merged.data[,1]; merged.data[,1]<-NULL
 
 #write data
-write.csv(merged.data, "Random_forest/Intermediate_files/NEON.Saccharomycetes.process.rates.merged_Pearson.csv") # change name to your microbial group of interest
+write.csv(merged.data, "Figures/Supplementary_figures/Figs_S2_S3/Intermediate_files/NEON.Thermoleophilia.process.rates.merged_Pearson.csv" ) # change this to your microbial group of interest
 
 

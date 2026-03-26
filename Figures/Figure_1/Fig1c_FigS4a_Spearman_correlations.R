@@ -9,9 +9,7 @@ library(corrplot)
 library(ggplot2)
 library(reshape2)
 
-setwd("NEON_Mic_Ncycling/")
-
-fulldat <- read.csv("Dataframes/NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
+fulldat <- read.csv("NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
 
 ######################## Run correlations ########################
 

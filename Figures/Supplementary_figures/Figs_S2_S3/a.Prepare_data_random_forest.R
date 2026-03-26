@@ -12,10 +12,9 @@ library(radiant.data)
 ########################################################################################################
 #call in data
 ########################################################################################################
-setwd("NEON_Mic_Ncycling/")
 
-features<-read.csv("Dataframes/ASV_tables/Thermoleophilia_ASV_NEON.csv", row.names = 1,header=TRUE,check.names = FALSE); head(features) # change this to the ASV table of your microbial group of interest
-metadata<-read.csv("Dataframes/Metadata_NEON_RandomForest.csv", row.names = 1,header=TRUE,check.names = FALSE); head(metadata)
+features<-read.csv("Thermoleophilia_ASV_NEON.csv", row.names = 1,header=TRUE,check.names = FALSE); head(features) # change this to the ASV table of your microbial group of interest
+metadata<-read.csv("Metadata_NEON_RandomForest.csv", row.names = 1,header=TRUE,check.names = FALSE); head(metadata)
 
 # taxonomy for each ASV name
 features$ASV <- rownames(features)
@@ -37,4 +36,4 @@ metadata$sampleID <- gsub("-", ".", metadata$sampleID, fixed = TRUE)
 data_matched <- left_join(features_t, metadata, by = c("sampleID" = "sampleID"))
 
 #write.csv
-write.csv(data_matched,"Random_forest/Intermediate_files/NEON.Thermoleophilia.ASVs.metadata.csv") # change name to microbial group of interest
+write.csv(data_matched,"NEON_Mic_Ncycling/Figures/Supplementary_figures/Figs_S2_S3/Intermediate_files/NEON.Thermoleophilia.ASVs.metadata.csv") # change name to microbial group of interest

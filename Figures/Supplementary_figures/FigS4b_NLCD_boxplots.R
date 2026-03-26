@@ -7,10 +7,9 @@ library(FSA)          # for dunnTest
 library(multcompView) # for multcompLetters4
 library(ggplot2)
 
-setwd("NEON_Mic_Ncycling/")
 
 # read in data
-fulldat <- read.csv("Dataframes/NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
+fulldat <- read.csv("NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
 # select only rows that have microbial and N cycling data
 dat <- subset(fulldat, (! is.na(fulldat$ectomycorrhizal) | ! is.na(fulldat$copiotroph)) & ! is.na(fulldat$netNitugPerGramPerDay))
 

@@ -11,12 +11,12 @@ setwd("NEON_Mic_Ncycling/")
 
 # READ IN DATA
 # read in data
-fulldat <- read.csv("Dataframes/NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
+fulldat <- read.csv("NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
 dat.fun <- subset(fulldat, (! is.na(fulldat$ectomycorrhizal) & ! is.na(fulldat$netNitugPerGramPerDay)))
 dat.bac <- subset(fulldat, (! is.na(fulldat$copiotroph) & ! is.na(fulldat$netNitugPerGramPerDay)))
 
 ##################### SACCHAROMYCETES
-sacc.amm_sig <- read.csv("GLMs/GLM_loop_outputs/saccha.amm_model_significant.csv")[2:15,]
+sacc.amm_sig <- read.csv("Figures/Figures_2a_3a/GLM_loop_outputs/saccha.amm_model_significant.csv")[2:15,]
 colnames(sacc.amm_sig)[1] <- "Environmental_condition"
 sacc.amm_sig$microbial_group <- "Saccharomycetes"
 sacc.ammR2 <- sacc.amm_sig[nrow(sacc.amm_sig),2]
@@ -88,7 +88,7 @@ sacc.bar
 ##########################
 ############ ACIDOBACTERIAE
 
-acido.amm_sig <- read.csv("GLMs/GLM_loop_outputs/acidob.amm_model_significant.csv")#[2:15,]
+acido.amm_sig <- read.csv("Figures/Figures_2a_3a/GLM_loop_outputs/acidob.amm_model_significant.csv")#[2:15,]
 colnames(acido.amm_sig)[1] <- "Environmental_condition"
 acido.amm_sig$microbial_group <- "acidobacteriae"
 acido.ammR2 <- acido.amm_sig[nrow(acido.amm_sig),2]
@@ -165,7 +165,7 @@ acido.bar
 ##########################
 ############ BACTEROIDIA
 
-bacter.amm_sig <- read.csv("GLMs/GLM_loop_outputs/bacter.amm_model_significant.csv")
+bacter.amm_sig <- read.csv("Figures/Figures_2a_3a/GLM_loop_outputs/bacter.amm_model_significant.csv")
 colnames(bacter.amm_sig)[1] <- "Environmental_condition"
 bacter.amm_sig$microbial_group <- "Bacteroidia"
 bacter.ammR2 <- bacter.amm_sig[nrow(bacter.amm_sig),2]
@@ -256,7 +256,7 @@ bact.bar
 ##########################
 ############ EMF
 
-emf.amm_sig <- read.csv("GLMs/GLM_loop_outputs/ectomy.amm_model_significant.csv")
+emf.amm_sig <- read.csv("Figures/Figures_2a_3a/GLM_loop_outputs/ectomy.amm_model_significant.csv")
 colnames(emf.amm_sig)[1] <- "Environmental_condition"
 emf.amm_sig$microbial_group <- "EMF"
 emf.ammR2 <- emf.amm_sig[nrow(emf.amm_sig),2]
@@ -307,7 +307,7 @@ upset(emf_df_upset_4,
 ##########################
 ############ COPIOTROPHS
 
-copio.nit_sig <- read.csv("GLMs/GLM_loop_outputs/copiot.nit_model_significant.csv")
+copio.nit_sig <- read.csv("Figures/Figures_2a_3a/GLM_loop_outputs/copiot.nit_model_significant.csv")
 colnames(copio.nit_sig)[1] <- "Environmental_condition"
 copio.nit_sig$microbial_group <- "Copiotrophs"
 copio.nitR2 <- copio.nit_sig[nrow(copio.nit_sig),2]
@@ -368,7 +368,7 @@ copio.bar
 #############################
 ############ GEMMATIMONADETES
 
-gemma.nit_sig <- read.csv("GLMs/GLM_loop_outputs/gemmat.nit_model_significant.csv")
+gemma.nit_sig <- read.csv("Figures/Figures_2a_3a/GLM_loop_outputs/gemmat.nit_model_significant.csv")
 colnames(gemma.nit_sig)[1] <- "Environmental_condition"
 gemma.nit_sig$microbial_group <- "gemmatimonadetes"
 gemma.nitR2 <- gemma.nit_sig[nrow(gemma.nit_sig),2]
@@ -438,7 +438,7 @@ gemma.bar
 #############################
 ############ PATHOGENS
 
-path.nit_sig <- read.csv("GLMs/GLM_loop_outputs/all_pa.nit_model_significant.csv")
+path.nit_sig <- read.csv("Figures/Figures_2a_3a/GLM_loop_outputs/all_pa.nit_model_significant.csv")
 colnames(path.nit_sig)[1] <- "Environmental_condition"
 path.nit_sig$microbial_group <- "pathogens"
 path.nitR2 <- path.nit_sig[nrow(path.nit_sig),2]
@@ -479,7 +479,7 @@ upset(path_df_upset,
 #############################
 ############ PLANCTOMYCETES
 
-planc.nit_sig <- read.csv("GLMs/GLM_loop_outputs/planct.nit_model_significant.csv")
+planc.nit_sig <- read.csv("Figures/Figures_2a_3a/GLM_loop_outputs/planct.nit_model_significant.csv")
 colnames(planc.nit_sig)[1] <- "Environmental_condition"
 planc.nit_sig$microbial_group <- "planctomycetes"
 planc.nitR2 <- planc.nit_sig[nrow(planc.nit_sig),2]
@@ -571,7 +571,7 @@ planc.bar
 #############################
 ############ POLYANGIA
 
-poly.nit_sig <- read.csv("GLMs/GLM_loop_outputs/polyan.nit_model_significant.csv")
+poly.nit_sig <- read.csv("Figures/Figures_2a_3a/GLM_loop_outputs/polyan.nit_model_significant.csv")
 colnames(poly.nit_sig)[1] <- "Environmental_condition"
 poly.nit_sig$microbial_group <- "polyangia"
 poly.nitR2 <- poly.nit_sig[nrow(poly.nit_sig),2]
@@ -631,7 +631,7 @@ poly.bar
 #############################
 ############ THERMOLEOPHILIA
 
-therm.nit_sig <- read.csv("GLMs/GLM_loop_outputs/thermo.nit_model_significant.csv")
+therm.nit_sig <- read.csv("Figures/Figures_2a_3a/GLM_loop_outputs/thermo.nit_model_significant.csv")
 colnames(therm.nit_sig)[1] <- "Environmental_condition"
 therm.nit_sig$microbial_group <- "thermoleophilia"
 therm.nitR2 <- therm.nit_sig[nrow(therm.nit_sig),2]

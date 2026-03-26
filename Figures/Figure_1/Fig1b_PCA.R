@@ -6,10 +6,8 @@ library(ggplot2)
 
 #### Dataset ####
 
-setwd("NEON_Mic_Ncycling/")
-
 # read in data
-fulldat <- read.csv("Dataframes/NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
+fulldat <- read.csv("NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
 # subset for only the samples we are using
 dat <- subset(fulldat, (! is.na(fulldat$ectomycorrhizal) | ! is.na(fulldat$copiotroph)) & ! is.na(fulldat$netNitugPerGramPerDay))
 

@@ -14,11 +14,13 @@ library(tidyr)
 ########################################################################################################
 #call in data frames
 ########################################################################################################
+setwd("NEON_Mic_Ncycling/")
+
 # change the file paths to your microbial group of interest
-metadata<-read.csv("Random_forest/Intermediate_files/NEON.Saccharomycetes.ASVs.metadata.filtered.csv",row.names = 1,header=TRUE,check.names = FALSE); head(metadata) 
-features<-read.csv("Dataframes/ASV_tables/Saccharomycetes_ASV_NEON.csv", header=TRUE,check.names = FALSE); head(features)
+metadata<-read.csv("Figures/Supplementary_figures/Figs_S2_S3/Intermediate_files/NEON.Saccharomycetes.ASVs.metadata.filtered.csv",row.names = 1,header=TRUE,check.names = FALSE); head(metadata) 
+features<-read.csv("Saccharomycetes_ASV_NEON.csv", header=TRUE,check.names = FALSE); head(features)
 colnames(features)[1] <- "ASV"
-pearson.table<-read.csv("Random_forest/Intermediate_files/NEON.Saccharomycetes.process.rates.merged_Pearson.csv",row.names = 1,header=TRUE,check.names = FALSE); head(pearson.table)
+pearson.table<-read.csv("Figures/Supplementary_figures/Figs_S2_S3/Intermediate_files/NEON.Saccharomycetes.process.rates.merged_Pearson.csv",row.names = 1,header=TRUE,check.names = FALSE); head(pearson.table)
 tax <- features[c("ASV", "Kingdom", "Phylum", "Class", "Order", "Family", "Genus", "Species")]
 
 #subset pearson table to significant correlations
