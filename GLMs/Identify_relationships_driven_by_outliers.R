@@ -199,6 +199,7 @@ p <- ggplot(dataframe, aes(x = planctomycetes, y = (netNitugPerGramPerDay+12))) 
   theme(legend.position="none", panel.grid.major = element_blank(), panel.grid.minor = element_blank(), panel.background = element_blank(), axis.line = element_line(colour = "black"), axis.text=element_text(size=18))
 p
 
+# gemmatimonadetes
 p <- ggplot(dataframe, aes(x = gemmatimonadetes, y = (netNitugPerGramPerDay+12))) +
   geom_point(alpha=0.5) +
   geom_smooth(method = "glm", formula = y ~ x,
@@ -207,6 +208,7 @@ p <- ggplot(dataframe, aes(x = gemmatimonadetes, y = (netNitugPerGramPerDay+12))
   theme(legend.position="none", panel.grid.major = element_blank(), panel.grid.minor = element_blank(), panel.background = element_blank(), axis.line = element_line(colour = "black"), axis.text=element_text(size=18))
 p
 
+# polyangia
 p <- ggplot(dataframe, aes(x = polyangia, y = (netNitugPerGramPerDay+12))) +
   geom_point(alpha=0.5) +
   geom_smooth(method = "glm", formula = y ~ x,

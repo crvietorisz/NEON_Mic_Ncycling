@@ -47,7 +47,6 @@ soilCores_Full <- soilCores # keep full data
 soilCores <- soilCores_Full[c(1:5,7:17,20,30,38,58:60,73:77)]
 
 # Drop pre-2015 data (because NEON changed their protocols in 2015)
-unique(soilCores$year) # see all years
 soilCores <- soilCores %>%
   filter(!year %like% "2013" & !year %like% "2014" & !year %like% "2015")
 
@@ -67,9 +66,9 @@ climdat <- read.csv("NEON_WorldClim_data.csv", row.names=1)
 
 ## Read in data ##
 
-# Plant composition: Averaged by plot & gap-filled
+# Plant composition
 plant <- readRDS("annual_plant_data.rds")
-# Basal areas and % EM trees
+# Basal areas and % EM trees - code for calculating % EM trees here: https://github.com/zoey-rw/microbialForecasts/blob/master/data_construction/covariate_prep/plant_cover/clean_relEM.r
 relEM <- readRDS("mean_relEM_data.rds")
 
 # keep only columns we are interested in
