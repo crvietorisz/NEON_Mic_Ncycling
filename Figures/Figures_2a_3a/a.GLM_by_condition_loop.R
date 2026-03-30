@@ -3,6 +3,7 @@
 
 library(DescTools)
 library(tidyverse)
+library(DHARMa)
 library(MuMIn)
 library(purrr)
 
@@ -15,22 +16,17 @@ fulldat <- read.csv("NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
 level_cols <- c("nlcdClass","ecosystem_type", "sampleTiming","forests","forests_shrubs","deciduous","inorgN_levels","CN_levels","pH_levels","moisture_levels","soiltemp_levels","ECMbasal_levels","MAT_levels","MAP_levels", "diurnalRange_levels")
 
 # read in a dataframe containing the desired combinations of N cycling rates ~ microbial groups
-combos <- read.csv("Figures/Figures_2a_3a/microbe_Ncyc_combos_ALL.csv")
-
-# split the combos into 3 chunks 
-combos1 <- combos[1:40,]
-combos2 <- combos[41:80,]
-combos3 <- combos[81:nrow(combos),]
+combos1 <- read.csv("Figures/Figures_2a_3a/microbe_Ncyc_combos_ALL.csv")
 
 #############################################################################################################################
 
 # function to run glm models on the whole dataset and subsetted datasets
 run_models <- function(df, 
-                      response, # change this to the N cycling rate you want
-                      predictor, # change this to the microbial group you want
-                      lat = "lat", 
-                      lon = "lon", 
-                      level_cols = NULL) {
+                       response, # change this to the N cycling rate you want
+                       predictor, # change this to the microbial group you want
+                       lat = "lat", 
+                       lon = "lon", 
+                       level_cols = NULL) {
   # Dynamically reference columns using as.name()
   response <- as.name(response)
   predictor <- as.name(predictor)
@@ -44,6 +40,7 @@ run_models <- function(df,
   coord_anov <- anova(coord_glm)
   coord_r2 <- 1 - (coord_glm$deviance / coord_glm$null.deviance) 
   coord_disp <- testDispersion(coord_glm)
+  coord_ci <- confint(coord_glm, level = 0.95)
   
   # Whole dataset (microbial + spatial model)
   full_formula <- as.formula(paste(deparse(response), "~", deparse(predictor), "+", deparse(lat), "+", deparse(lon)))
@@ -52,6 +49,7 @@ run_models <- function(df,
   full_anov <- anova(full_glm)
   full_r2 <- 1 - (full_glm$deviance / full_glm$null.deviance) 
   full_disp <- testDispersion(full_glm)
+  full_ci <- confint(full_glm, level = 0.95)
   
   # Whole dataset (microbial only model)
   pred_formula <- as.formula(paste(deparse(response), "~", deparse(predictor)))
@@ -60,6 +58,7 @@ run_models <- function(df,
   pred_anov <- anova(pred_glm)
   pred_r2 <- 1 - (pred_glm$deviance / pred_glm$null.deviance) 
   pred_disp <- testDispersion(pred_glm)
+  pred_ci <- confint(pred_glm, level = 0.95)
   
   # Spatial only: Stratified by level_cols
   spatial_results <- list()
@@ -128,18 +127,21 @@ run_models <- function(df,
     coord_anov = coord_anov,
     coord_r2 = coord_r2,
     coord_disp = coord_disp,
+    coord_ci = coord_ci,
     
     full_glm = full_glm,
     full_summ = full_summ,
     full_anov = full_anov,
     full_r2 = full_r2,
     full_disp = full_disp,
+    full_ci = full_ci,
     
     mic_glm = pred_glm,
     mic_summ = pred_summ,
     mic_anov = pred_anov,
     mic_r2 = pred_r2,
     mic_disp = pred_disp,
+    mic_ci = pred_ci,
     
     spatial_results = spatial_results,
     full_results = full_results,
@@ -150,8 +152,8 @@ run_models <- function(df,
 }
 
 # apply the run_models function to a table containing all the combinations of N cycling rates ~ microbial groups
-Ncyc_microbe_models3 <- lapply(seq_len(nrow(combos3)), function(i) {
-  with(combos3[i, ], run_models(
+Ncyc_microbe_models1 <- lapply(seq_len(nrow(combos1)), function(i) {
+  with(combos1[i, ], run_models(
     df = fulldat,
     predictor = predictor_var,
     response = response_var,
@@ -161,7 +163,7 @@ Ncyc_microbe_models3 <- lapply(seq_len(nrow(combos3)), function(i) {
   ))
 })
 # name each item within the list
-names(Ncyc_microbe_models3) <- combos3$combo_name
+names(Ncyc_microbe_models1) <- combos1$combo_name
 
 ###############################################
 # function to get summaries of the model results
@@ -183,6 +185,8 @@ summarize_model_results <- function(results,
   coord_r2 <- results$coord_r2
   coord_anov <- results$coord_anov
   coord_summ <- results$coord_summ
+  full_ci <- results$full_ci
+  mic_ci <- results$mic_ci
   
   # Number of spatial splits
   nmods <- length(full_results)
@@ -190,9 +194,10 @@ summarize_model_results <- function(results,
   modnames <- c(names(full_results), "whole_data")
   
   # Create summary table
-  summary_mat <- matrix(NA, nrow = nmods + 1, ncol = 13)
+  summary_mat <- matrix(NA, nrow = nmods + 1, ncol = 17)
   colnames(summary_mat) <- c("R2_MicOnly", "P_MicOnly", "F_MicOnly", "Slope_MicOnly", "deg_freedom",
-                             "R2_MicSpace", "P_MicSpace", "Pt_MicSpace", "F_MicSpace", "Slope_MicSpace", "P_Lat", "P_Lon", "R2_NoSpace")
+                             "R2_MicSpace", "P_MicSpace", "Pt_MicSpace", "F_MicSpace", "Slope_MicSpace", "P_Lat", "P_Lon", "R2_NoSpace",
+                             "MicOnly_CI_lower", "MicOnly_CI_upper", "MicSpace_CI_lower", "MicSpace_CI_upper")
   rownames(summary_mat) <- modnames
   
   # Loop over stratified models
@@ -206,6 +211,8 @@ summarize_model_results <- function(results,
         anov_micspace <- anova(full_results[[i]])
         summ_miconly <- summary(miconly_results[[i]])$coefficients
         summ_micspace <- summary(full_results[[i]])$coefficients
+        ci_miconly <- confint(miconly_results[[i]], level = 0.95)
+        ci_micspace <- confint(full_results[[i]], level = 0.95)
         
         summary_mat[i, 1]  <- r2_mic_manual
         summary_mat[i, 2]  <- anov_miconly[2, 6]
@@ -220,6 +227,10 @@ summarize_model_results <- function(results,
         summary_mat[i, 11] <- anov_micspace[3, 6]
         summary_mat[i, 12] <- anov_micspace[4, 6]
         summary_mat[i, 13] <- r2_nospace
+        summary_mat[i, 14] <- ci_miconly[2,1]
+        summary_mat[i, 15] <- ci_miconly[2,2]
+        summary_mat[i, 16] <- ci_micspace[2,1]
+        summary_mat[i, 17] <- ci_micspace[2,2]
       }
     }, error = function(e) {
       message(paste("Error at iteration", i, ":", e$message))
@@ -242,6 +253,10 @@ summarize_model_results <- function(results,
   summary_mat[nmods+1, 11] <- coord_anov[2, 6]
   summary_mat[nmods+1, 12] <- coord_anov[3, 6]
   summary_mat[nmods+1, 13] <- (full_r2 - coord_r2)
+  summary_mat[nmods+1, 14] <- mic_ci[2,1]
+  summary_mat[nmods+1, 15] <- mic_ci[2,2]
+  summary_mat[nmods+1, 16] <- full_ci[2,1]
+  summary_mat[nmods+1, 17] <- full_ci[2,1]
   
   # Convert to dataframe
   summary_df <- as.data.frame(summary_mat)
@@ -261,8 +276,8 @@ summarize_model_results <- function(results,
 
 # run the function on the list of model outputs
 setwd("Figures/Figures_2a_3a/GLM_loop_outputs/")
-for (i in seq_along(Ncyc_microbe_models3)) {
-  name_i <- names(Ncyc_microbe_models3)[i]
-  summarize_model_results(Ncyc_microbe_models3[[i]], prefix = name_i)
+for (i in seq_along(Ncyc_microbe_models1)) {
+  name_i <- names(Ncyc_microbe_models1)[i]
+  summarize_model_results(Ncyc_microbe_models1[[i]], prefix = name_i)
 }
 

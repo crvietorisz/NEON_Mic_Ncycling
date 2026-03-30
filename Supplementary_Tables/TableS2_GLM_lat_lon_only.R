@@ -17,12 +17,13 @@ dist.glm.amm <- glm((NetAmmonificationPerGramPerDay+10) ~ lat + lon, family = Ga
 summary(dist.glm.amm)
 anova(dist.glm.amm)
 1 - (dist.glm.amm$deviance / dist.glm.amm$null.deviance)
+ci <- confint(dist.glm.amm, level = 0.95)
 
 dist.glm.nit <- glm((netNitugPerGramPerDay+12) ~ lat + lon, family = Gamma(link = "log"), data = dat)
 summary(dist.glm.nit)
 anova(dist.glm.nit)
 1 - (dist.glm.nit$deviance / dist.glm.nit$null.deviance)
-
+confint(dist.glm.nit, level = 0.95)
 
 
 
