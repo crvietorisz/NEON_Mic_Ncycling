@@ -256,7 +256,7 @@ summarize_model_results <- function(results,
   summary_mat[nmods+1, 14] <- mic_ci[2,1]
   summary_mat[nmods+1, 15] <- mic_ci[2,2]
   summary_mat[nmods+1, 16] <- full_ci[2,1]
-  summary_mat[nmods+1, 17] <- full_ci[2,1]
+  summary_mat[nmods+1, 17] <- full_ci[2,2]
   
   # Convert to dataframe
   summary_df <- as.data.frame(summary_mat)
