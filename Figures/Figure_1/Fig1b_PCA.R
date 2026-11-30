@@ -6,31 +6,28 @@ library(ggplot2)
 
 #### Dataset ####
 
-# read in data
-fulldat <- read.csv("NEON_NcycGuild_full_data_19Nov25.csv", row.names=1)
-# subset for only the samples we are using
-dat <- subset(fulldat, (! is.na(fulldat$ectomycorrhizal) | ! is.na(fulldat$copiotroph)) & ! is.na(fulldat$netNitugPerGramPerDay))
+dat <- read.csv("NEON_NcycGuildTaxa_full_data_CLR_25Oct26.csv", row.names=1)
+
+cat.cols <- c("horizon","sampleTiming","forests","forests_shrubs","deciduous", "nlcdClass", "ecosystem_type", "siteID")
+cat.dat <- dat[cat.cols]
 
 # split dataset into continuous vs categorical environmental variables
 all.cols <- c("soilTemp", "soilMoisture","soilInWaterpH", "soilInorganicNugPerGram",
               "relEM_orig", "MAT", "MAP", "diurnal_range", "horizon","sampleTiming","forests","forests_shrubs","deciduous", "nlcdClass", "ecosystem_type", "siteID")
 cont.cols <- c("soilTemp", "soilMoisture","soilInWaterpH", "soilInorganicNugPerGram",
             "relEM_orig", "MAT", "MAP", "diurnal_range") # had to remove CN ratio bc it is missing so many samples
-mic.cols <- c( "ectomycorrhizal", "saccharomycetes", "acidobacteriae", "bacteroidia", "planctomycetes", "polyangia", "copiotroph",
-               "all_path", "thermoleophilia", "gemmatimonadetes", "lat", "lon")
-cat.cols <- c("horizon","sampleTiming","forests","forests_shrubs","deciduous", "nlcdClass", "ecosystem_type", "siteID", "inorgN_levels", "pH_levels", "moisture_levels", "soiltemp_levels", 
-              "ECMbasal_levels", "MAT_levels", "MAP_levels")
-cat.dat <- dat[cat.cols]
+envfit.cols <- c("NetAmmonificationPerGramPerDay", "netNitugPerGramPerDay", "lat", "lon", 
+              "nitrification_CLRmean", "animal_pathogen_CLRmean", "plant_pathogen_CLRmean", "copiotroph_CLRmean", 
+              "oligotroph_CLRmean", "denitrification_CLRmean", "ectomycorrhizal_CLRmean", "saprotroph_CLRmean")
 
 ###################################################################
-# Run PCA and plot 
+# Run PCA and plot
 ###################################################################
 
 ####### Inputting all continuous variables ###########
 
-# continuous environmental variables
 cont.cols <- c("soilTemp", "soilMoisture","soilInWaterpH", "soilInorganicNugPerGram",
-               "relEM_orig", "MAT", "MAP", "diurnal_range", "NetAmmonificationPerGramPerDay", "netNitugPerGramPerDay")
+               "relEM_orig", "MAT", "MAP", "diurnal_range")
 dat1 <- dat[cont.cols]
 dat1 <- na.omit(dat1)
 
@@ -54,9 +51,9 @@ scores1_plot <- subset(scores1, scores1$Comp.1 > -5)
 
 #### ENVFIT 
 # Fit environmental variables
-mic.dat <- dat[mic.cols]
-mic.dat_sub <- subset(mic.dat, rownames(mic.dat) %in% rownames(dat1))
-env = envfit(pca1, mic.dat_sub, permutations = 999, na.rm = TRUE)
+envfit.dat <- dat[envfit.cols]
+envfit.dat_sub <- subset(envfit.dat, rownames(envfit.dat) %in% rownames(dat1))
+env = envfit(pca1, envfit.dat_sub, permutations = 999, na.rm = TRUE)
 env
 
 # Extract continuous variable vectors from envfit
@@ -67,9 +64,9 @@ vecs$Variable <- rownames(vecs)
 vecs$PC1.scale <- vecs$Comp.1 * 10
 vecs$PC2.scale <- vecs$Comp.2 * 10
 
-##### PLOT #####
+##### PLOTS #####
 
-# NLCD class
+# NLCD class - WITH TEXT
 nlcd.ord <- c("mixedForest", "deciduousForest", "evergreenForest","shrubScrub","dwarfScrub","grasslandHerbaceous","pastureHay","sedgeHerbaceous","woodyWetlands","cultivatedCrops")
 nlcd.col.ord <- c("darkgreen", "green3", "palegreen", "purple3", "mediumorchid2", "#dc6601", "orange", "#f5c77e", "dodgerblue2", "gray")
 ggplot() +
@@ -80,7 +77,7 @@ ggplot() +
     data = loadings1,
     aes(x = 0, y = 0, xend = PC1.scale, yend = PC2.scale),
     arrow = arrow(length = unit(0.2, "cm")),
-    color = "blue"
+    color = "black"
   ) +
   geom_segment(
     data = vecs,
@@ -96,9 +93,8 @@ ggplot() +
   geom_text(
     data = vecs,
     aes(x = PC1.scale, y = PC2.scale, label = Variable),
-    color = "black", vjust = 1.5
+    color = "magenta", vjust = 1.5
   ) +
   xlab("PC1") + ylab("PC2") +
   theme_minimal() +
   theme(panel.background = element_rect(fill = "white", colour = "white"), plot.background = element_rect(fill = "white", colour = "white"))
-
