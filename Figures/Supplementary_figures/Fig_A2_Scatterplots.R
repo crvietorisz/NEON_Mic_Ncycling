@@ -1,4 +1,4 @@
-# This is the code to create the scatterplots in Supplementary Figure 1
+# This is the code to create Figure A.2
 #############################################################################################################################
 
 library(dplyr)
@@ -45,5 +45,6 @@ ggplot(plot_dat, aes(x = x, y = y)) +
   geom_point(alpha = 0.4) +
   facet_grid(yvar ~ xvar, scales = "free") +
   labs(x = NULL, y = NULL)
+
 
 

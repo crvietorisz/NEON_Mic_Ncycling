@@ -1,4 +1,4 @@
-# This is the code to create Figure S4b - boxplots of environmental variables by NLCD class
+# This is the code to create Figure A.4b - boxplots of environmental variables by NLCD class
 #############################################################################################################################
 
 library(dplyr)
@@ -86,4 +86,3 @@ ggplot(df_long, aes(x = nlcdClass, y = value)) +
     strip.background   = element_blank(),
     strip.placement    = "outside"      # put labels where y‑axis titles go
   )
-
